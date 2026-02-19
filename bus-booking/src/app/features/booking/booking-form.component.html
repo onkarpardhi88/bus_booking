@@ -1,0 +1,95 @@
+<section class="page">
+  <div class="page-header">
+    <h1>Bus Ticket Booking</h1>
+    <p>Book, update, and edit passenger bookings with live seat availability.</p>
+  </div>
+
+  <div class="card form-card">
+    <form [formGroup]="bookingForm" (ngSubmit)="submit()" novalidate>
+      <div class="field-row">
+        <label for="travelDate">Travel Date</label>
+        <input id="travelDate" type="date" [min]="today" formControlName="travelDate" />
+        <small class="error" *ngIf="bookingForm.controls['travelDate'].invalid && bookingForm.controls['travelDate'].touched">
+          Travel date is required.
+        </small>
+      </div>
+
+      <div class="field-row">
+        <label for="mobileNumber">Mobile Number</label>
+        <input id="mobileNumber" type="tel" maxlength="10" formControlName="mobileNumber" placeholder="10-digit number" />
+        <small class="error" *ngIf="bookingForm.controls['mobileNumber'].invalid && bookingForm.controls['mobileNumber'].touched">
+          Enter a valid 10-digit mobile number starting with 6-9.
+        </small>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item available">Available</span>
+        <span class="legend-item selected">Selected</span>
+        <span class="legend-item blocked">Booked</span>
+      </div>
+
+      <div class="seat-grid" aria-label="2 by 2 seat layout with 15 rows">
+        <button
+          *ngFor="let seat of seats; trackBy: trackBySeat"
+          type="button"
+          class="seat"
+          [class.aisle]="seat.label.startsWith('C')"
+          [class.selected]="isSeatSelected(seat.label)"
+          [class.blocked]="isSeatBlocked(seat.label)"
+          [disabled]="isSeatBlocked(seat.label)"
+          (click)="selectSeat(seat.label)"
+        >
+          {{ seat.label }}
+        </button>
+      </div>
+
+      <p class="selected-text">
+        Selected Seats: {{ selectedSeatText }}
+      </p>
+
+      <p class="error" *ngIf="formError">{{ formError }}</p>
+
+      <div class="actions">
+        <button type="submit" class="primary-btn" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : (isEditMode ? 'Update Booking' : 'Create Booking') }}
+        </button>
+        <button *ngIf="isEditMode" type="button" class="ghost-btn" (click)="cancelEdit()">Cancel Edit</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card list-card" *ngIf="bookingsForDate.length">
+    <h2>Bookings for {{ bookingForm.value.travelDate }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Booking ID</th>
+          <th>Mobile</th>
+          <th>Seats</th>
+          <th>Edit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookingsForDate; let index = index">
+          <td>{{ index + 1 }}</td>
+          <td>{{ booking.id }}</td>
+          <td>{{ booking.mobileNumber }}</td>
+          <td>{{ booking.seats.join(', ') }}</td>
+          <td><button class="tiny-btn" type="button" (click)="editBooking(booking)">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="modal-backdrop" *ngIf="confirmation">
+  <div class="modal">
+    <h3>Booking Confirmed</h3>
+    <p><strong>Booking ID:</strong> {{ confirmation.id }}</p>
+    <p><strong>Travel Date:</strong> {{ confirmation.travelDate }}</p>
+    <p><strong>Mobile Number:</strong> {{ confirmation.mobileNumber }}</p>
+    <p><strong>Selected Seats:</strong> {{ confirmation.seats.join(', ') }}</p>
+    <button type="button" class="primary-btn" (click)="closeConfirmation()">Close</button>
+  </div>
+</div>

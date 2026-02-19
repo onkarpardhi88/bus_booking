@@ -1,0 +1,16 @@
+[
+  {
+    "id": "BK675803839",
+    "travelDate": "2026-11-10",
+    "mobileNumber": "9090909090",
+    "seats": [
+      "A2",
+      "B12",
+      "C13",
+      "D13"
+    ],
+    "boarded": false,
+    "createdAt": 1771530675803,
+    "updatedAt": 1771530696716
+  }
+]

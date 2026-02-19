@@ -1,0 +1,182 @@
+.page {
+  display: grid;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #13315c;
+}
+
+.page-header p {
+  margin: 0.35rem 0 0;
+  color: #4f5d75;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(19, 49, 92, 0.08);
+}
+
+.field-row {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.8rem;
+}
+
+label {
+  font-weight: 600;
+  color: #1c2541;
+}
+
+input {
+  border: 1px solid #c7d3e3;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.legend-item {
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.legend-item.available {
+  background: #eff4ff;
+}
+
+.legend-item.selected {
+  background: #2f855a;
+  color: #fff;
+}
+
+.legend-item.blocked {
+  background: #bfc9d9;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
+  gap: 0.45rem;
+}
+
+.seat {
+  border: 1px solid #9eb3cb;
+  border-radius: 8px;
+  background: #eff4ff;
+  padding: 0.55rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seat.aisle {
+  margin-left: 0.8rem;
+}
+
+.seat.selected {
+  background: #2f855a;
+  color: #fff;
+  border-color: #2f855a;
+}
+
+.seat.blocked {
+  background: #cad3df;
+  border-color: #cad3df;
+  color: #5f6c7b;
+  cursor: not-allowed;
+}
+
+.selected-text {
+  margin: 0.8rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.primary-btn,
+.ghost-btn,
+.tiny-btn {
+  border-radius: 8px;
+  border: none;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: #1f6feb;
+  color: #fff;
+}
+
+.ghost-btn,
+.tiny-btn {
+  background: #e6edf7;
+  color: #1c2541;
+}
+
+.error {
+  color: #c53030;
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #e4ebf5;
+  padding: 0.6rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 41, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  width: min(420px, 100%);
+  padding: 1rem;
+}
+
+.modal h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .seat-grid {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+
+  .seat.aisle {
+    margin-left: 0.4rem;
+  }
+
+  th,
+  td {
+    font-size: 0.86rem;
+    padding: 0.45rem;
+  }
+}

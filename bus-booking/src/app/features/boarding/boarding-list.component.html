@@ -1,0 +1,67 @@
+<section class="page">
+  <div class="page-header">
+    <h1>Booking List & Boarding Tracking</h1>
+    <p>Track boarding status and use optimized sequencing to reduce aisle blockage.</p>
+  </div>
+
+  <div class="card filter-card">
+    <label for="boardingDate">Travel Date</label>
+    <input id="boardingDate" type="date" [min]="today" [value]="selectedDate" (change)="onDateChange($any($event.target).value)" />
+  </div>
+
+  <p class="empty-text" *ngIf="loadMessage">{{ loadMessage }}</p>
+
+  <div class="card" *ngIf="bookings.length">
+    <h2>Bookings</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Sequence No.</th>
+          <th>Booking ID</th>
+          <th>Seat(s)</th>
+          <th>Call</th>
+          <th>Boarding</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings; let index = index">
+          <td>{{ index + 1 }}</td>
+          <td>{{ booking.id }}</td>
+          <td>{{ booking.seats.join(', ') }}</td>
+          <td>
+            <a class="call-link" [href]="'tel:' + booking.mobileNumber" title="Call passenger">Call {{ booking.mobileNumber }}</a>
+          </td>
+          <td>
+            <button type="button" class="status-btn" [class.done]="booking.boarded" (click)="toggleBoarded(booking.id, booking.boarded)">
+              {{ booking.boarded ? 'Boarded' : 'Mark Boarded' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" *ngIf="sequence.length">
+    <h2>Optimal Boarding Sequence</h2>
+    <p>Rule: board bookings with farthest row first. Estimated total time: {{ getEstimatedTotalTime() }} seconds.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sequence</th>
+          <th>Booking ID</th>
+          <th>Seat(s)</th>
+          <th>Blocking Row</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of sequence">
+          <td>{{ item.sequenceNumber }}</td>
+          <td>{{ item.booking.id }}</td>
+          <td>{{ item.booking.seats.join(', ') }}</td>
+          <td>{{ item.blockingRow }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
